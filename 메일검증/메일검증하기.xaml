@@ -69,7 +69,7 @@
       <AssemblyReference>System.Collections.Specialized</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="메일 분류 및 Excel 저장" sap:VirtualizedContainerService.HintSize="1108,2565" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="메일 분류 및 Excel 저장" sap:VirtualizedContainerService.HintSize="1101,5056" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtMails" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtResult" />
@@ -92,22 +92,22 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:BuildDataTable DataTable="[dtMails]" DisplayName="입력 테이블 생성" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column1&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column2&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;  &lt;TableName&gt;&#xD;&#xA;    &lt;Column1&gt;text&lt;/Column1&gt;&#xD;&#xA;    &lt;Column2&gt;1&lt;/Column2&gt;&#xD;&#xA;  &lt;/TableName&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
-    <ui:BuildDataTable DataTable="[dtResult]" DisplayName="결과 테이블 생성" sap:VirtualizedContainerService.HintSize="488,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xD;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xD;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xD;&#xA;      &lt;xs:complexType&gt;&#xD;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xD;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xD;&#xA;            &lt;xs:complexType&gt;&#xD;&#xA;              &lt;xs:sequence&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column1&quot; minOccurs=&quot;0&quot;&gt;&#xD;&#xA;                  &lt;xs:simpleType&gt;&#xD;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xD;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xD;&#xA;                    &lt;/xs:restriction&gt;&#xD;&#xA;                  &lt;/xs:simpleType&gt;&#xD;&#xA;                &lt;/xs:element&gt;&#xD;&#xA;                &lt;xs:element name=&quot;Column2&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xD;&#xA;              &lt;/xs:sequence&gt;&#xD;&#xA;            &lt;/xs:complexType&gt;&#xD;&#xA;          &lt;/xs:element&gt;&#xD;&#xA;        &lt;/xs:choice&gt;&#xD;&#xA;      &lt;/xs:complexType&gt;&#xD;&#xA;    &lt;/xs:element&gt;&#xD;&#xA;  &lt;/xs:schema&gt;&#xD;&#xA;  &lt;TableName&gt;&#xD;&#xA;    &lt;Column1&gt;text&lt;/Column1&gt;&#xD;&#xA;    &lt;Column2&gt;1&lt;/Column2&gt;&#xD;&#xA;  &lt;/TableName&gt;&#xD;&#xA;&lt;/NewDataSet&gt;" />
-    <ui:InvokeCode ContinueOnError="{x:Null}" Code="dtMails.Reset()&#xA;dtMails.Columns.Add(&quot;MailId&quot;, GetType(String))&#xA;dtMails.Columns.Add(&quot;Subject&quot;, GetType(String))&#xA;dtMails.Columns.Add(&quot;Body&quot;, GetType(String))&#xA;dtMails.Rows.Add(&quot;M001&quot;, &quot;개발 견적 요청&quot;, &quot;자동화 프로그램 3개 개발 견적을 다음 주까지 부탁드립니다.&quot;)&#xA;dtMails.Rows.Add(&quot;M002&quot;, &quot;로그인 장애&quot;, &quot;오늘 오전부터 전 직원이 로그인할 수 없어 업무가 중단됐습니다.&quot;)&#xA;dtMails.Rows.Add(&quot;M003&quot;, &quot;정기회의 안내&quot;, &quot;다음 주 수요일 오후 2시 정기회의입니다. 참고 부탁드립니다.&quot;)&#xA;dtResult.Reset()&#xA;For Each columnName In New String() {&quot;MailId&quot;, &quot;Subject&quot;, &quot;Category&quot;, &quot;Priority&quot;, &quot;Summary&quot;, &quot;ProcessStatus&quot;, &quot;ErrorReason&quot;}&#xA;    dtResult.Columns.Add(columnName, GetType(String))&#xA;Next" DisplayName="테이블 스키마 및 가상 메일 설정" sap:VirtualizedContainerService.HintSize="488,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+    <ui:BuildDataTable DataTable="[dtMails]" DisplayName="입력 테이블 생성" sap:VirtualizedContainerService.HintSize="596,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Column1&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Column2&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;  &lt;TableName&gt;&#xA;    &lt;Column1&gt;text&lt;/Column1&gt;&#xA;    &lt;Column2&gt;1&lt;/Column2&gt;&#xA;  &lt;/TableName&gt;&#xA;&lt;/NewDataSet&gt;" />
+    <ui:BuildDataTable DataTable="[dtResult]" DisplayName="결과 테이블 생성" sap:VirtualizedContainerService.HintSize="596,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_2" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Column1&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Column2&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;  &lt;TableName&gt;&#xA;    &lt;Column1&gt;text&lt;/Column1&gt;&#xA;    &lt;Column2&gt;1&lt;/Column2&gt;&#xA;  &lt;/TableName&gt;&#xA;&lt;/NewDataSet&gt;" />
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="dtMails.Reset()&#xA;dtMails.Columns.Add(&quot;MailId&quot;, GetType(String))&#xA;dtMails.Columns.Add(&quot;Subject&quot;, GetType(String))&#xA;dtMails.Columns.Add(&quot;Body&quot;, GetType(String))&#xA;dtMails.Rows.Add(&quot;M001&quot;, &quot;개발 견적 요청&quot;, &quot;자동화 프로그램 3개 개발 견적을 다음 주까지 부탁드립니다.&quot;)&#xA;dtMails.Rows.Add(&quot;M002&quot;, &quot;로그인 장애&quot;, &quot;오늘 오전부터 전 직원이 로그인할 수 없어 업무가 중단됐습니다.&quot;)&#xA;dtMails.Rows.Add(&quot;M003&quot;, &quot;정기회의 안내&quot;, &quot;다음 주 수요일 오후 2시 정기회의입니다. 참고 부탁드립니다.&quot;)&#xA;dtResult.Reset()&#xA;For Each columnName In New String() {&quot;MailId&quot;, &quot;Subject&quot;, &quot;Category&quot;, &quot;Priority&quot;, &quot;Summary&quot;, &quot;ProcessStatus&quot;, &quot;ErrorReason&quot;}&#xA;    dtResult.Columns.Add(columnName, GetType(String))&#xA;Next" DisplayName="테이블 스키마 및 가상 메일 설정" sap:VirtualizedContainerService.HintSize="596,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
       <ui:InvokeCode.Arguments>
         <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtMails">[dtMails]</InOutArgument>
         <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtResult">[dtResult]</InOutArgument>
       </ui:InvokeCode.Arguments>
     </ui:InvokeCode>
-    <ui:ReadTextFile File="{x:Null}" Content="[requestTemplate]" DisplayName="요청 템플릿 읽기" Encoding="utf-8" FileName="mail_request.json" sap:VirtualizedContainerService.HintSize="488,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtMails]" DisplayName="메일별 호출 및 검증" sap:VirtualizedContainerService.HintSize="488,1561" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ReadTextFile File="{x:Null}" Content="[requestTemplate]" DisplayName="요청 템플릿 읽기" Encoding="utf-8" FileName="mail_request.json" sap:VirtualizedContainerService.HintSize="596,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtMails]" DisplayName="메일별 호출 및 검증" sap:VirtualizedContainerService.HintSize="596,4052" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="메일 한 건 처리" sap:VirtualizedContainerService.HintSize="486,1379" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="메일 한 건 처리" sap:VirtualizedContainerService.HintSize="594,3870" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -124,15 +124,15 @@
                 <OutArgument x:TypeArguments="x:Boolean" x:Key="valid">[valid]</OutArgument>
               </ui:InvokeCode.Arguments>
             </ui:InvokeCode>
-            <TryCatch DisplayName="HTTP 호출 및 응답 검증" sap:VirtualizedContainerService.HintSize="452,711" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="HTTP 호출 및 응답 검증" sap:VirtualizedContainerService.HintSize="560,3202" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
-                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,470" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="558,2745" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign DisplayName="요청 템플릿 파싱" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign DisplayName="요청 템플릿 파싱" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_1">
                     <Assign.To>
                       <OutArgument x:TypeArguments="njl:JObject">[requestObj]</OutArgument>
                     </Assign.To>
@@ -140,7 +140,7 @@
                       <InArgument x:TypeArguments="njl:JObject">[JObject.Parse(requestTemplate)]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <Assign DisplayName="메일 제목과 본문 직렬화" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                  <Assign DisplayName="메일 제목과 본문 직렬화" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                     <Assign.To>
                       <OutArgument x:TypeArguments="njl:JToken">[requestObj("messages")(1)("content")]</OutArgument>
                     </Assign.To>
@@ -148,7 +148,7 @@
                       <InArgument x:TypeArguments="njl:JToken">[New JObject(New JProperty("subject", row("Subject").ToString), New JProperty("body", row("Body").ToString)).ToString(Newtonsoft.Json.Formatting.None)]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <Assign DisplayName="요청 본문 생성" sap2010:WorkflowViewState.IdRef="Assign_3">
+                  <Assign DisplayName="요청 본문 생성" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_3">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:String">[requestBody]</OutArgument>
                     </Assign.To>
@@ -156,7 +156,7 @@
                       <InArgument x:TypeArguments="x:String">[requestObj.ToString(Newtonsoft.Json.Formatting.None)]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" AuthenticationType="None" Body="[requestBody]" BodyFormat="application/json" ContinueOnError="False" DisplayName="Ollama HTTP Request (legacy)" EnableSSLVerification="True" EndPoint="[&quot;http://localhost:11434/api/chat&quot;]" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[responseBody]" StatusCode="[statusCode]" TimeoutMS="[180000]">
+                  <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" EndPoint="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" AuthenticationType="None" Body="[requestBody]" BodyFormat="application/json" ContinueOnError="False" DisplayName="Ollama HTTP Request (legacy)" EnableSSLVerification="True" sap:VirtualizedContainerService.HintSize="524,103" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[responseBody]" StatusCode="[statusCode]" TimeoutMS="[180000]">
                     <ui:HttpClient.Attachments>
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </ui:HttpClient.Attachments>
@@ -173,10 +173,15 @@
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </ui:HttpClient.UrlSegments>
                   </ui:HttpClient>
-                  <If Condition="[statusCode = 200]" DisplayName="HTTP 200 확인" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If Condition="[statusCode = 200]" DisplayName="HTTP 200 확인" sap:VirtualizedContainerService.HintSize="524,2057" sap2010:WorkflowViewState.IdRef="If_1">
                     <If.Then>
-                      <Sequence DisplayName="응답 파싱" sap2010:WorkflowViewState.IdRef="Sequence_4">
-                        <Assign DisplayName="외부 응답 JSON 파싱" sap2010:WorkflowViewState.IdRef="Assign_4">
+                      <Sequence DisplayName="응답 파싱" sap:VirtualizedContainerService.HintSize="522,1669" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="외부 응답 JSON 파싱" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
                           <Assign.To>
                             <OutArgument x:TypeArguments="njl:JObject">[envelope]</OutArgument>
                           </Assign.To>
@@ -184,10 +189,15 @@
                             <InArgument x:TypeArguments="njl:JObject">[JObject.Parse(responseBody)]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <If Condition="[envelope.Value(Of Boolean)(&quot;done&quot;) AndAlso envelope.Value(Of String)(&quot;done_reason&quot;) = &quot;stop&quot; AndAlso Not String.IsNullOrWhiteSpace(CStr(envelope.SelectToken(&quot;message.content&quot;)))]" DisplayName="완성 응답 확인" sap2010:WorkflowViewState.IdRef="If_2">
+                        <If Condition="[envelope.Value(Of Boolean)(&quot;done&quot;) AndAlso envelope.Value(Of String)(&quot;done_reason&quot;) = &quot;stop&quot; AndAlso Not String.IsNullOrWhiteSpace(CStr(envelope.SelectToken(&quot;message.content&quot;)))]" DisplayName="완성 응답 확인" sap:VirtualizedContainerService.HintSize="488,1434" sap2010:WorkflowViewState.IdRef="If_2">
                           <If.Then>
-                            <Sequence DisplayName="내부 결과 검증" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                              <Assign DisplayName="내부 결과 JSON 파싱" sap2010:WorkflowViewState.IdRef="Assign_5">
+                            <Sequence DisplayName="내부 결과 검증" sap:VirtualizedContainerService.HintSize="486,1046" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign DisplayName="내부 결과 JSON 파싱" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_5">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="njl:JObject">[resultObj]</OutArgument>
                                 </Assign.To>
@@ -195,7 +205,7 @@
                                   <InArgument x:TypeArguments="njl:JObject">[JObject.Parse(envelope.SelectToken("message.content").ToString)]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Assign DisplayName="업무 규칙 검증" sap2010:WorkflowViewState.IdRef="Assign_6">
+                              <Assign DisplayName="업무 규칙 검증" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_6">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:Boolean">[valid]</OutArgument>
                                 </Assign.To>
@@ -203,10 +213,15 @@
                                   <InArgument x:TypeArguments="x:Boolean">[New String() {"category", "priority", "summary"}.All(Function(k) resultObj(k) IsNot Nothing AndAlso resultObj(k).Type = JTokenType.String) AndAlso New String() {"견적", "장애", "일반"}.Contains(CStr(resultObj("category"))) AndAlso New String() {"높음", "보통", "낮음"}.Contains(CStr(resultObj("priority"))) AndAlso Not String.IsNullOrWhiteSpace(CStr(resultObj("summary"))) AndAlso CStr(resultObj("summary")).Trim.Length &lt;= 150]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <If Condition="[valid]" DisplayName="AI 결과 유효성" sap2010:WorkflowViewState.IdRef="If_3">
+                              <If Condition="[valid]" DisplayName="AI 결과 유효성" sap:VirtualizedContainerService.HintSize="452,636" sap2010:WorkflowViewState.IdRef="If_3">
                                 <If.Then>
-                                  <Sequence DisplayName="유효 결과 저장" sap2010:WorkflowViewState.IdRef="Sequence_6">
-                                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="category = CStr(resultObj(&quot;category&quot;))&#xA;priority = CStr(resultObj(&quot;priority&quot;))&#xA;summary = CStr(resultObj(&quot;summary&quot;)).Trim()&#xA;processStatus = &quot;완료&quot;" DisplayName="분류 결과 복사" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                                  <Sequence DisplayName="유효 결과 저장" sap:VirtualizedContainerService.HintSize="450,454" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="category = CStr(resultObj(&quot;category&quot;))&#xA;priority = CStr(resultObj(&quot;priority&quot;))&#xA;summary = CStr(resultObj(&quot;summary&quot;)).Trim()&#xA;processStatus = &quot;완료&quot;" DisplayName="분류 결과 복사" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
                                       <ui:InvokeCode.Arguments>
                                         <InArgument x:TypeArguments="njl:JObject" x:Key="resultObj">[resultObj]</InArgument>
                                         <OutArgument x:TypeArguments="x:String" x:Key="category">[category]</OutArgument>
@@ -233,8 +248,13 @@
                             </Sequence>
                           </If.Then>
                           <If.Else>
-                            <Sequence DisplayName="불완전 응답" sap2010:WorkflowViewState.IdRef="Sequence_8">
-                              <Assign DisplayName="INCOMPLETE_RESPONSE 기록" sap2010:WorkflowViewState.IdRef="Assign_8">
+                            <Sequence DisplayName="불완전 응답" sap:VirtualizedContainerService.HintSize="486,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <Assign DisplayName="INCOMPLETE_RESPONSE 기록" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_8">
                                 <Assign.To>
                                   <OutArgument x:TypeArguments="x:String">[errorReason]</OutArgument>
                                 </Assign.To>
@@ -248,8 +268,13 @@
                       </Sequence>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="HTTP 오류" sap2010:WorkflowViewState.IdRef="Sequence_9">
-                        <Assign DisplayName="HTTP 상태 기록" sap2010:WorkflowViewState.IdRef="Assign_9">
+                      <Sequence DisplayName="HTTP 오류" sap:VirtualizedContainerService.HintSize="522,226" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="HTTP 상태 기록" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_9">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[errorReason]</OutArgument>
                           </Assign.To>
@@ -268,13 +293,13 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="ex" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,80" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="558,226" sap2010:WorkflowViewState.IdRef="Sequence_10">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Assign DisplayName="예외 타입 기록" sap2010:WorkflowViewState.IdRef="Assign_10">
+                      <Assign DisplayName="예외 타입 기록" sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="Assign_10">
                         <Assign.To>
                           <OutArgument x:TypeArguments="x:String">[errorReason]</OutArgument>
                         </Assign.To>
@@ -287,11 +312,11 @@
                 </Catch>
               </TryCatch.Catches>
             </TryCatch>
-            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {row(&quot;MailId&quot;), row(&quot;Subject&quot;), category, priority, summary, processStatus, errorReason}]" DataTable="[dtResult]" DisplayName="결과 행 추가" sap:VirtualizedContainerService.HintSize="452,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {row(&quot;MailId&quot;), row(&quot;Subject&quot;), category, priority, summary, processStatus, errorReason}]" DataTable="[dtResult]" DisplayName="결과 행 추가" sap:VirtualizedContainerService.HintSize="560,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <ui:WriteRange DataTable="[dtResult]" DisplayName="결과 Excel 쓰기" sap:VirtualizedContainerService.HintSize="488,270" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[&quot;결과&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[&quot;MailClassification.xlsx&quot;]" />
+    <ui:WriteRange DataTable="[dtResult]" DisplayName="결과 Excel 쓰기" sap:VirtualizedContainerService.HintSize="596,270" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[&quot;결과&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[&quot;MailClassification.xlsx&quot;]" />
   </Sequence>
 </Activity>

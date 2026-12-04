@@ -69,7 +69,7 @@
       <AssemblyReference>System.Collections.Specialized</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="메일 분류 및 Excel 저장" sap:VirtualizedContainerService.HintSize="1101,5056" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="메일 분류 및 Excel 저장" sap:VirtualizedContainerService.HintSize="1160,4986" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtMails" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtResult" />
@@ -101,19 +101,19 @@
       </ui:InvokeCode.Arguments>
     </ui:InvokeCode>
     <ui:ReadTextFile File="{x:Null}" Content="[requestTemplate]" DisplayName="요청 템플릿 읽기" Encoding="utf-8" FileName="mail_request.json" sap:VirtualizedContainerService.HintSize="596,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtMails]" DisplayName="메일별 호출 및 검증" sap:VirtualizedContainerService.HintSize="596,4052" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtMails]" DisplayName="메일별 호출 및 검증" sap:VirtualizedContainerService.HintSize="596,3982" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="메일 한 건 처리" sap:VirtualizedContainerService.HintSize="594,3870" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="메일 한 건 처리" sap:VirtualizedContainerService.HintSize="594,3800" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:InvokeCode ContinueOnError="{x:Null}" Code="category = String.Empty&#xA;priority = String.Empty&#xA;summary = String.Empty&#xA;errorReason = String.Empty&#xA;responseBody = String.Empty&#xA;processStatus = &quot;검토필요&quot;&#xA;valid = False" DisplayName="행 상태 초기화" sap:VirtualizedContainerService.HintSize="452,396" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="category = String.Empty&#xA;priority = String.Empty&#xA;summary = String.Empty&#xA;errorReason = String.Empty&#xA;responseBody = String.Empty&#xA;processStatus = &quot;검토필요&quot;&#xA;valid = False" DisplayName="행 상태 초기화" sap:VirtualizedContainerService.HintSize="560,396" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
               <ui:InvokeCode.Arguments>
                 <OutArgument x:TypeArguments="x:String" x:Key="category">[category]</OutArgument>
                 <OutArgument x:TypeArguments="x:String" x:Key="priority">[priority]</OutArgument>
@@ -124,7 +124,7 @@
                 <OutArgument x:TypeArguments="x:Boolean" x:Key="valid">[valid]</OutArgument>
               </ui:InvokeCode.Arguments>
             </ui:InvokeCode>
-            <TryCatch DisplayName="HTTP 호출 및 응답 검증" sap:VirtualizedContainerService.HintSize="560,3202" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="HTTP 호출 및 응답 검증" sap:VirtualizedContainerService.HintSize="560,3132" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
                 <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="558,2745" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
@@ -156,13 +156,18 @@
                       <InArgument x:TypeArguments="x:String">[requestObj.ToString(Newtonsoft.Json.Formatting.None)]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" EndPoint="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" AuthenticationType="None" Body="[requestBody]" BodyFormat="application/json" ContinueOnError="False" DisplayName="Ollama HTTP Request (legacy)" EnableSSLVerification="True" sap:VirtualizedContainerService.HintSize="524,103" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[responseBody]" StatusCode="[statusCode]" TimeoutMS="[180000]">
+                  <ui:HttpClient ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" AuthenticationType="None" Body="[requestBody]" BodyFormat="application/json" ContinueOnError="False" DisplayName="Ollama HTTP Request (legacy)" EnableSSLVerification="True" sap:VirtualizedContainerService.HintSize="524,103" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" Result="[responseBody]" StatusCode="[statusCode]" TimeoutMS="[180000]">
                     <ui:HttpClient.Attachments>
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </ui:HttpClient.Attachments>
                     <ui:HttpClient.Cookies>
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </ui:HttpClient.Cookies>
+                    <ui:HttpClient.EndPoint>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                    </ui:HttpClient.EndPoint>
                     <ui:HttpClient.Headers>
                       <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
                     </ui:HttpClient.Headers>
